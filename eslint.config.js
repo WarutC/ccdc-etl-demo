@@ -103,5 +103,5 @@ module.exports = defineConfig([
       ],
     },
   },
-  globalIgnores(['**/.eslintrc.js']),
+  globalIgnores(['**/.eslintrc.js', '**/tsconfig.json']),
 ]);

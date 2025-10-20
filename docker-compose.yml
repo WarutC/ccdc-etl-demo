@@ -1,0 +1,75 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: ccdc-postgres
+    environment:
+      POSTGRES_DB: ccdc
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ccdc-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: ccdc-redis
+    command: redis-server --requirepass PzOQ6uhGPFWC2fs
+    ports:
+      - '6379:6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', '--raw', 'incr', 'ping']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ccdc-network
+
+  core:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: ccdc-core
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      API_PREFIX: /api/v1
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: ccdc
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: PzOQ6uhGPFWC2fs
+      REDIS_PREFIX: local
+      REDIS_DB: 1
+    ports:
+      - '3000:3000'
+    volumes:
+      - ./src:/home/node/app/src
+      - ./config:/home/node/app/config
+      - ./test:/home/node/app/test
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - ccdc-network
+    command: pnpm start:dev
+
+volumes:
+  postgres_data:
+
+networks:
+  ccdc-network:
+    driver: bridge

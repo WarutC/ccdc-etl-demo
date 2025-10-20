@@ -39,3 +39,4 @@ k8s/kubctl.gitlab.yaml
 config/kafka.config.js
 ../create-topic-migration.js
 src/create-topic-migration.js
+CLAUDE.md
