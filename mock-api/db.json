@@ -1,0 +1,69 @@
+{
+  "applications": [
+    {
+      "id": "APP001",
+      "applicationId": "APP001",
+      "status": "approved",
+      "applicantName": "John Doe",
+      "email": "john.doe@example.com",
+      "score": 85,
+      "metadata": {
+        "department": "Engineering",
+        "yearsOfExperience": 5,
+        "skills": ["JavaScript", "TypeScript", "Node.js"]
+      }
+    },
+    {
+      "id": "APP002",
+      "applicationId": "APP002",
+      "status": "pending",
+      "applicantName": "Jane Smith",
+      "email": "jane.smith@example.com",
+      "score": 72,
+      "metadata": {
+        "department": "Marketing",
+        "yearsOfExperience": 3,
+        "skills": ["SEO", "Content Marketing", "Analytics"]
+      }
+    },
+    {
+      "id": "APP003",
+      "applicationId": "APP003",
+      "status": "approved",
+      "applicantName": "Bob Johnson",
+      "email": "bob.johnson@example.com",
+      "score": 91,
+      "metadata": {
+        "department": "Data Science",
+        "yearsOfExperience": 7,
+        "skills": ["Python", "Machine Learning", "SQL"]
+      }
+    },
+    {
+      "id": "APP004",
+      "applicationId": "APP004",
+      "status": "rejected",
+      "applicantName": "Alice Williams",
+      "email": "alice.williams@example.com",
+      "score": 45,
+      "metadata": {
+        "department": "Sales",
+        "yearsOfExperience": 1,
+        "skills": ["Communication", "CRM"]
+      }
+    },
+    {
+      "id": "APP005",
+      "applicationId": "APP005",
+      "status": "approved",
+      "applicantName": "Charlie Brown",
+      "email": "charlie.brown@example.com",
+      "score": 88,
+      "metadata": {
+        "department": "Design",
+        "yearsOfExperience": 4,
+        "skills": ["Figma", "UI/UX", "Prototyping"]
+      }
+    }
+  ]
+}

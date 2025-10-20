@@ -40,3 +40,12 @@ config/kafka.config.js
 ../create-topic-migration.js
 src/create-topic-migration.js
 CLAUDE.md
+
+# ETL Data directories
+/data/input/*
+/data/processed/*
+/data/failed/*
+!data/input/.gitkeep
+!data/processed/.gitkeep
+!data/failed/.gitkeep
+.claude/settings.local.json

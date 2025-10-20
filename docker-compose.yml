@@ -32,6 +32,23 @@ services:
     networks:
       - ccdc-network
 
+  mock-api:
+    image: node:20-alpine
+    container_name: ccdc-mock-api
+    working_dir: /app
+    volumes:
+      - ./mock-api:/app
+    ports:
+      - '3001:3001'
+    command: npx json-server db.json --host 0.0.0.0 --port 3001
+    networks:
+      - ccdc-network
+    healthcheck:
+      test: ['CMD', 'wget', '--quiet', '--tries=1', '--spider', 'http://localhost:3001/applications']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
   core:
     build:
       context: .
@@ -52,16 +69,21 @@ services:
       REDIS_PASSWORD: PzOQ6uhGPFWC2fs
       REDIS_PREFIX: local
       REDIS_DB: 1
+      MOCK_API_URL: http://mock-api:3001
+      DATA_DIR: /home/node/app/data
     ports:
       - '3000:3000'
     volumes:
       - ./src:/home/node/app/src
       - ./config:/home/node/app/config
       - ./test:/home/node/app/test
+      - ./data:/home/node/app/data
     depends_on:
       postgres:
         condition: service_healthy
       redis:
+        condition: service_healthy
+      mock-api:
         condition: service_healthy
     networks:
       - ccdc-network

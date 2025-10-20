@@ -3,7 +3,8 @@ import { ConfigModule } from '@nestjs/config';
 import { configuration } from 'config/configuration';
 
 import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { DatabaseModule } from './database/database.module';
+import { EtlModule } from './etl/etl.module';
 
 @Module({
   imports: [
@@ -15,8 +16,10 @@ import { AppService } from './app.service';
       load: [configuration],
       isGlobal: true,
     }),
+    DatabaseModule,
+    EtlModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [],
 })
 export class AppModule {}
