@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import * as fs from 'fs/promises';
 import { join } from 'path';
@@ -7,13 +7,26 @@ import { EtlService } from './etl.service';
 import { INPUT_DIR } from '../shared/constants/paths';
 
 @Injectable()
-export class SchedulerService {
+export class SchedulerService implements OnModuleInit {
   private readonly logger = new Logger(SchedulerService.name);
+  private isReady = false;
 
   constructor(private readonly etlService: EtlService) {}
 
+  async onModuleInit() {
+    // Wait a bit for database to be fully initialized
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+    this.isReady = true;
+    this.logger.log('Scheduler initialized and ready');
+  }
+
   @Cron(CronExpression.EVERY_10_SECONDS)
   async scanForNewFiles() {
+    if (!this.isReady) {
+      this.logger.debug('Scheduler not ready yet, skipping scan');
+      return;
+    }
+
     this.logger.debug('Scanning for new CSV files...');
 
     try {
