@@ -33,28 +33,42 @@ export class JobProcessorService {
         `Processing application ${application.applicationId}`,
       );
 
-      const apiData = await this.mockApiService.getApplicationData(
-        application.applicationId,
-      );
+      // Fetch data from all 6 endpoints in parallel
+      const allApiData =
+        await this.mockApiService.fetchAllApplicationData(
+          application.applicationId,
+        );
 
-      if (!apiData) {
+      // Check if we have at least the critical endpoints (profile)
+      if (!allApiData.profile) {
         await this.saveFailedResult(
           application,
-          'Failed to fetch data from API',
+          'Failed to fetch critical data (profile) from API',
           startTime,
         );
         return;
       }
 
+      // Check if too many endpoints failed (allow max 2 failures out of 6)
+      if (allApiData.metadata.failedEndpoints.length > 2) {
+        await this.saveFailedResult(
+          application,
+          `Too many endpoint failures: ${allApiData.metadata.failedEndpoints.join(', ')}`,
+          startTime,
+        );
+        return;
+      }
+
+      // Transform and merge all API data
       const transformedData =
         this.mockApiService.transformApplicationData(
           application.metadata,
-          apiData,
+          allApiData,
         );
 
       await this.saveSuccessResult(
         application,
-        apiData,
+        allApiData,
         transformedData,
         startTime,
       );
@@ -66,8 +80,12 @@ export class JobProcessorService {
         metadata: {
           applicationId: application.applicationId,
           processingTime: Date.now() - startTime,
+          successfulEndpoints:
+            allApiData.metadata.successfulEndpoints,
+          failedEndpoints: allApiData.metadata.failedEndpoints,
+          apiCallTime: allApiData.metadata.totalProcessingTimeMs,
         },
-        message: `Successfully processed application ${application.applicationId}`,
+        message: `Successfully processed application ${application.applicationId} with ${allApiData.metadata.successfulEndpoints.length}/6 endpoints`,
       });
     } catch (error) {
       this.logger.error(
