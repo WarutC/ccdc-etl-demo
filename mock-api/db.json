@@ -3,6 +3,7 @@
     {
       "id": "APP001",
       "applicationId": "APP001",
+      "documentId": "DOC001",
       "status": "approved",
       "applicantName": "John Doe",
       "email": "john.doe@example.com",
@@ -10,12 +11,17 @@
       "metadata": {
         "department": "Engineering",
         "yearsOfExperience": 5,
-        "skills": ["JavaScript", "TypeScript", "Node.js"]
+        "skills": [
+          "JavaScript",
+          "TypeScript",
+          "Node.js"
+        ]
       }
     },
     {
       "id": "APP002",
       "applicationId": "APP002",
+      "documentId": "DOC002",
       "status": "pending",
       "applicantName": "Jane Smith",
       "email": "jane.smith@example.com",
@@ -23,12 +29,17 @@
       "metadata": {
         "department": "Marketing",
         "yearsOfExperience": 3,
-        "skills": ["SEO", "Content Marketing", "Analytics"]
+        "skills": [
+          "SEO",
+          "Content Marketing",
+          "Analytics"
+        ]
       }
     },
     {
       "id": "APP003",
       "applicationId": "APP003",
+      "documentId": "DOC003",
       "status": "approved",
       "applicantName": "Bob Johnson",
       "email": "bob.johnson@example.com",
@@ -36,12 +47,17 @@
       "metadata": {
         "department": "Data Science",
         "yearsOfExperience": 7,
-        "skills": ["Python", "Machine Learning", "SQL"]
+        "skills": [
+          "Python",
+          "Machine Learning",
+          "SQL"
+        ]
       }
     },
     {
       "id": "APP004",
       "applicationId": "APP004",
+      "documentId": "DOC004",
       "status": "rejected",
       "applicantName": "Alice Williams",
       "email": "alice.williams@example.com",
@@ -49,12 +65,16 @@
       "metadata": {
         "department": "Sales",
         "yearsOfExperience": 1,
-        "skills": ["Communication", "CRM"]
+        "skills": [
+          "Communication",
+          "CRM"
+        ]
       }
     },
     {
       "id": "APP005",
       "applicationId": "APP005",
+      "documentId": "DOC005",
       "status": "approved",
       "applicantName": "Charlie Brown",
       "email": "charlie.brown@example.com",
@@ -62,49 +82,90 @@
       "metadata": {
         "department": "Design",
         "yearsOfExperience": 4,
-        "skills": ["Figma", "UI/UX", "Prototyping"]
+        "skills": [
+          "Figma",
+          "UI/UX",
+          "Prototyping"
+        ]
       }
     }
   ],
   "documents": [
     {
-      "id": "APP001",
-      "applicationId": "APP001",
-      "resume": { "status": "verified", "uploadedAt": "2025-01-15T10:30:00Z" },
-      "coverLetter": { "status": "verified", "uploadedAt": "2025-01-15T10:32:00Z" },
-      "certifications": ["AWS Certified", "Node.js Professional"],
+      "id": "DOC001",
+      "resume": {
+        "status": "verified",
+        "uploadedAt": "2025-01-15T10:30:00Z"
+      },
+      "coverLetter": {
+        "status": "verified",
+        "uploadedAt": "2025-01-15T10:32:00Z"
+      },
+      "certifications": [
+        "AWS Certified",
+        "Node.js Professional"
+      ],
       "verificationScore": 95
     },
     {
-      "id": "APP002",
-      "applicationId": "APP002",
-      "resume": { "status": "verified", "uploadedAt": "2025-01-16T09:15:00Z" },
-      "coverLetter": { "status": "pending", "uploadedAt": "2025-01-16T09:20:00Z" },
-      "certifications": ["Google Analytics", "HubSpot Certified"],
+      "id": "DOC002",
+      "resume": {
+        "status": "verified",
+        "uploadedAt": "2025-01-16T09:15:00Z"
+      },
+      "coverLetter": {
+        "status": "pending",
+        "uploadedAt": "2025-01-16T09:20:00Z"
+      },
+      "certifications": [
+        "Google Analytics",
+        "HubSpot Certified"
+      ],
       "verificationScore": 80
     },
     {
-      "id": "APP003",
-      "applicationId": "APP003",
-      "resume": { "status": "verified", "uploadedAt": "2025-01-14T14:00:00Z" },
-      "coverLetter": { "status": "verified", "uploadedAt": "2025-01-14T14:05:00Z" },
-      "certifications": ["TensorFlow Developer", "Data Science Certificate"],
+      "id": "DOC003",
+      "resume": {
+        "status": "verified",
+        "uploadedAt": "2025-01-14T14:00:00Z"
+      },
+      "coverLetter": {
+        "status": "verified",
+        "uploadedAt": "2025-01-14T14:05:00Z"
+      },
+      "certifications": [
+        "TensorFlow Developer",
+        "Data Science Certificate"
+      ],
       "verificationScore": 98
     },
     {
-      "id": "APP004",
-      "applicationId": "APP004",
-      "resume": { "status": "verified", "uploadedAt": "2025-01-17T11:00:00Z" },
-      "coverLetter": { "status": "missing", "uploadedAt": null },
+      "id": "DOC004",
+      "resume": {
+        "status": "verified",
+        "uploadedAt": "2025-01-17T11:00:00Z"
+      },
+      "coverLetter": {
+        "status": "missing",
+        "uploadedAt": null
+      },
       "certifications": [],
       "verificationScore": 55
     },
     {
-      "id": "APP005",
-      "applicationId": "APP005",
-      "resume": { "status": "verified", "uploadedAt": "2025-01-15T16:45:00Z" },
-      "coverLetter": { "status": "verified", "uploadedAt": "2025-01-15T16:48:00Z" },
-      "certifications": ["Adobe Certified Expert", "UX Design Certificate"],
+      "id": "DOC005",
+      "resume": {
+        "status": "verified",
+        "uploadedAt": "2025-01-15T16:45:00Z"
+      },
+      "coverLetter": {
+        "status": "verified",
+        "uploadedAt": "2025-01-15T16:48:00Z"
+      },
+      "certifications": [
+        "Adobe Certified Expert",
+        "UX Design Certificate"
+      ],
       "verificationScore": 92
     }
   ],
@@ -116,10 +177,22 @@
       "reviewedAt": "2025-01-16T14:30:00Z",
       "interviewScheduled": "2025-01-20T10:00:00Z",
       "timeline": [
-        { "action": "submitted", "timestamp": "2025-01-15T10:00:00Z" },
-        { "action": "documents_verified", "timestamp": "2025-01-15T12:00:00Z" },
-        { "action": "initial_review", "timestamp": "2025-01-16T14:30:00Z" },
-        { "action": "approved", "timestamp": "2025-01-16T15:00:00Z" }
+        {
+          "action": "submitted",
+          "timestamp": "2025-01-15T10:00:00Z"
+        },
+        {
+          "action": "documents_verified",
+          "timestamp": "2025-01-15T12:00:00Z"
+        },
+        {
+          "action": "initial_review",
+          "timestamp": "2025-01-16T14:30:00Z"
+        },
+        {
+          "action": "approved",
+          "timestamp": "2025-01-16T15:00:00Z"
+        }
       ],
       "notes": "Strong technical background"
     },
@@ -130,8 +203,14 @@
       "reviewedAt": null,
       "interviewScheduled": null,
       "timeline": [
-        { "action": "submitted", "timestamp": "2025-01-16T09:00:00Z" },
-        { "action": "documents_uploaded", "timestamp": "2025-01-16T09:15:00Z" }
+        {
+          "action": "submitted",
+          "timestamp": "2025-01-16T09:00:00Z"
+        },
+        {
+          "action": "documents_uploaded",
+          "timestamp": "2025-01-16T09:15:00Z"
+        }
       ],
       "notes": "Awaiting initial review"
     },
@@ -142,9 +221,18 @@
       "reviewedAt": "2025-01-15T10:00:00Z",
       "interviewScheduled": "2025-01-19T14:00:00Z",
       "timeline": [
-        { "action": "submitted", "timestamp": "2025-01-14T13:00:00Z" },
-        { "action": "fast_tracked", "timestamp": "2025-01-14T14:30:00Z" },
-        { "action": "approved", "timestamp": "2025-01-15T10:00:00Z" }
+        {
+          "action": "submitted",
+          "timestamp": "2025-01-14T13:00:00Z"
+        },
+        {
+          "action": "fast_tracked",
+          "timestamp": "2025-01-14T14:30:00Z"
+        },
+        {
+          "action": "approved",
+          "timestamp": "2025-01-15T10:00:00Z"
+        }
       ],
       "notes": "Exceptional candidate with strong ML background"
     },
@@ -155,9 +243,18 @@
       "reviewedAt": "2025-01-17T15:00:00Z",
       "interviewScheduled": null,
       "timeline": [
-        { "action": "submitted", "timestamp": "2025-01-17T10:30:00Z" },
-        { "action": "reviewed", "timestamp": "2025-01-17T15:00:00Z" },
-        { "action": "rejected", "timestamp": "2025-01-17T15:30:00Z" }
+        {
+          "action": "submitted",
+          "timestamp": "2025-01-17T10:30:00Z"
+        },
+        {
+          "action": "reviewed",
+          "timestamp": "2025-01-17T15:00:00Z"
+        },
+        {
+          "action": "rejected",
+          "timestamp": "2025-01-17T15:30:00Z"
+        }
       ],
       "notes": "Insufficient experience for the role"
     },
@@ -168,9 +265,18 @@
       "reviewedAt": "2025-01-16T11:00:00Z",
       "interviewScheduled": "2025-01-21T09:00:00Z",
       "timeline": [
-        { "action": "submitted", "timestamp": "2025-01-15T16:00:00Z" },
-        { "action": "portfolio_reviewed", "timestamp": "2025-01-16T09:00:00Z" },
-        { "action": "approved", "timestamp": "2025-01-16T11:00:00Z" }
+        {
+          "action": "submitted",
+          "timestamp": "2025-01-15T16:00:00Z"
+        },
+        {
+          "action": "portfolio_reviewed",
+          "timestamp": "2025-01-16T09:00:00Z"
+        },
+        {
+          "action": "approved",
+          "timestamp": "2025-01-16T11:00:00Z"
+        }
       ],
       "notes": "Impressive design portfolio"
     }
@@ -180,8 +286,14 @@
       "id": "APP001",
       "applicationId": "APP001",
       "identityVerified": true,
-      "backgroundCheck": { "status": "clear", "completedAt": "2025-01-16T08:00:00Z" },
-      "employmentHistory": { "verified": true, "yearsConfirmed": 5 },
+      "backgroundCheck": {
+        "status": "clear",
+        "completedAt": "2025-01-16T08:00:00Z"
+      },
+      "employmentHistory": {
+        "verified": true,
+        "yearsConfirmed": 5
+      },
       "educationVerified": true,
       "criminalRecord": "clear",
       "riskScore": 5
@@ -190,8 +302,14 @@
       "id": "APP002",
       "applicationId": "APP002",
       "identityVerified": true,
-      "backgroundCheck": { "status": "pending", "completedAt": null },
-      "employmentHistory": { "verified": false, "yearsConfirmed": 0 },
+      "backgroundCheck": {
+        "status": "pending",
+        "completedAt": null
+      },
+      "employmentHistory": {
+        "verified": false,
+        "yearsConfirmed": 0
+      },
       "educationVerified": true,
       "criminalRecord": "pending",
       "riskScore": 25
@@ -200,8 +318,14 @@
       "id": "APP003",
       "applicationId": "APP003",
       "identityVerified": true,
-      "backgroundCheck": { "status": "clear", "completedAt": "2025-01-15T07:00:00Z" },
-      "employmentHistory": { "verified": true, "yearsConfirmed": 7 },
+      "backgroundCheck": {
+        "status": "clear",
+        "completedAt": "2025-01-15T07:00:00Z"
+      },
+      "employmentHistory": {
+        "verified": true,
+        "yearsConfirmed": 7
+      },
       "educationVerified": true,
       "criminalRecord": "clear",
       "riskScore": 2
@@ -210,8 +334,14 @@
       "id": "APP004",
       "applicationId": "APP004",
       "identityVerified": true,
-      "backgroundCheck": { "status": "flagged", "completedAt": "2025-01-17T12:00:00Z" },
-      "employmentHistory": { "verified": true, "yearsConfirmed": 1 },
+      "backgroundCheck": {
+        "status": "flagged",
+        "completedAt": "2025-01-17T12:00:00Z"
+      },
+      "employmentHistory": {
+        "verified": true,
+        "yearsConfirmed": 1
+      },
       "educationVerified": false,
       "criminalRecord": "minor_offense",
       "riskScore": 65
@@ -220,8 +350,14 @@
       "id": "APP005",
       "applicationId": "APP005",
       "identityVerified": true,
-      "backgroundCheck": { "status": "clear", "completedAt": "2025-01-16T06:00:00Z" },
-      "employmentHistory": { "verified": true, "yearsConfirmed": 4 },
+      "backgroundCheck": {
+        "status": "clear",
+        "completedAt": "2025-01-16T06:00:00Z"
+      },
+      "employmentHistory": {
+        "verified": true,
+        "yearsConfirmed": 4
+      },
       "educationVerified": true,
       "criminalRecord": "clear",
       "riskScore": 8
@@ -284,11 +420,28 @@
       "id": "APP001",
       "applicationId": "APP001",
       "professionalReferences": [
-        { "name": "Sarah Johnson", "title": "Senior Engineer", "company": "TechCorp", "rating": 5, "verified": true },
-        { "name": "Mike Chen", "title": "Team Lead", "company": "StartupXYZ", "rating": 5, "verified": true }
+        {
+          "name": "Sarah Johnson",
+          "title": "Senior Engineer",
+          "company": "TechCorp",
+          "rating": 5,
+          "verified": true
+        },
+        {
+          "name": "Mike Chen",
+          "title": "Team Lead",
+          "company": "StartupXYZ",
+          "rating": 5,
+          "verified": true
+        }
       ],
       "academicReferences": [
-        { "name": "Dr. Robert Smith", "title": "Professor", "institution": "MIT", "verified": true }
+        {
+          "name": "Dr. Robert Smith",
+          "title": "Professor",
+          "institution": "MIT",
+          "verified": true
+        }
       ],
       "averageRating": 5.0,
       "totalReferences": 3
@@ -297,7 +450,13 @@
       "id": "APP002",
       "applicationId": "APP002",
       "professionalReferences": [
-        { "name": "Tom Wilson", "title": "Marketing Director", "company": "BrandCo", "rating": 4, "verified": true }
+        {
+          "name": "Tom Wilson",
+          "title": "Marketing Director",
+          "company": "BrandCo",
+          "rating": 4,
+          "verified": true
+        }
       ],
       "academicReferences": [],
       "averageRating": 4.0,
@@ -307,11 +466,28 @@
       "id": "APP003",
       "applicationId": "APP003",
       "professionalReferences": [
-        { "name": "Emily Davis", "title": "Data Science Manager", "company": "DataCorp", "rating": 5, "verified": true },
-        { "name": "James Lee", "title": "CTO", "company": "AI Startup", "rating": 5, "verified": true }
+        {
+          "name": "Emily Davis",
+          "title": "Data Science Manager",
+          "company": "DataCorp",
+          "rating": 5,
+          "verified": true
+        },
+        {
+          "name": "James Lee",
+          "title": "CTO",
+          "company": "AI Startup",
+          "rating": 5,
+          "verified": true
+        }
       ],
       "academicReferences": [
-        { "name": "Dr. Lisa Wang", "title": "Department Head", "institution": "Stanford", "verified": true }
+        {
+          "name": "Dr. Lisa Wang",
+          "title": "Department Head",
+          "institution": "Stanford",
+          "verified": true
+        }
       ],
       "averageRating": 5.0,
       "totalReferences": 3
@@ -320,7 +496,13 @@
       "id": "APP004",
       "applicationId": "APP004",
       "professionalReferences": [
-        { "name": "Karen Brown", "title": "Sales Manager", "company": "RetailCo", "rating": 3, "verified": false }
+        {
+          "name": "Karen Brown",
+          "title": "Sales Manager",
+          "company": "RetailCo",
+          "rating": 3,
+          "verified": false
+        }
       ],
       "academicReferences": [],
       "averageRating": 3.0,
@@ -330,11 +512,28 @@
       "id": "APP005",
       "applicationId": "APP005",
       "professionalReferences": [
-        { "name": "Alex Morgan", "title": "Design Director", "company": "CreativeAgency", "rating": 5, "verified": true },
-        { "name": "Sam Taylor", "title": "Product Manager", "company": "ProductCo", "rating": 4, "verified": true }
+        {
+          "name": "Alex Morgan",
+          "title": "Design Director",
+          "company": "CreativeAgency",
+          "rating": 5,
+          "verified": true
+        },
+        {
+          "name": "Sam Taylor",
+          "title": "Product Manager",
+          "company": "ProductCo",
+          "rating": 4,
+          "verified": true
+        }
       ],
       "academicReferences": [
-        { "name": "Prof. David Kim", "title": "Design Professor", "institution": "Art Institute", "verified": true }
+        {
+          "name": "Prof. David Kim",
+          "title": "Design Professor",
+          "institution": "Art Institute",
+          "verified": true
+        }
       ],
       "averageRating": 4.7,
       "totalReferences": 3

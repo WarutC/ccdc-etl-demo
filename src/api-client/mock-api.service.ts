@@ -29,7 +29,38 @@ export class MockApiService {
   }
 
   /**
-   * Fetch data from all 6 endpoints in parallel with retry logic
+   * Generic method to fetch from any endpoint with retry logic
+   */
+  private async fetchEndpoint<T>(
+    endpoint: string,
+    id: string,
+    label: string,
+  ): Promise<T | null> {
+    return retryWithBackoff(
+      async () => {
+        const url = `${this.apiBaseUrl}/${endpoint}/${id}`;
+        this.logger.debug(`[${label}] Fetching from ${url}`);
+
+        const response = await firstValueFrom(
+          this.httpService.get<T>(url).pipe(
+            map((res) => res.data),
+            catchError((error: AxiosError) => {
+              throw new Error(
+                `${label} fetch failed: ${error.message || 'Unknown error'}`,
+              );
+            }),
+          ),
+        );
+
+        return response;
+      },
+      { maxAttempts: 3, delayMs: 500 },
+      this.logger,
+    );
+  }
+
+  /**
+   * Fetch data from all 6 endpoints with proper chaining for documents
    */
   async fetchAllApplicationData(
     applicationId: string,
@@ -42,52 +73,63 @@ export class MockApiService {
       `Fetching all data for application ${applicationId} from 6 endpoints...`,
     );
 
-    // Execute all 6 API calls in parallel using Promise.allSettled
-    const [
-      profileResult,
-      documentsResult,
-      historyResult,
-      verificationResult,
-      creditResult,
-      referencesResult,
-    ] = await Promise.allSettled([
-      this.getProfile(applicationId),
-      this.getDocuments(applicationId),
-      this.getHistory(applicationId),
-      this.getVerification(applicationId),
-      this.getCredit(applicationId),
-      this.getReferences(applicationId),
-    ]);
+    // Step 1: Fetch profile first to get documentId
+    const profile = await this.fetchEndpoint<ApplicationDto>(
+      'applications',
+      applicationId,
+      'Profile',
+    );
 
-    // Process results
-    const profile =
-      profileResult.status === 'fulfilled'
-        ? profileResult.value
-        : null;
-    const documents =
-      documentsResult.status === 'fulfilled'
-        ? documentsResult.value
-        : null;
-    const history =
-      historyResult.status === 'fulfilled'
-        ? historyResult.value
-        : null;
-    const verification =
-      verificationResult.status === 'fulfilled'
-        ? verificationResult.value
-        : null;
-    const credit =
-      creditResult.status === 'fulfilled' ? creditResult.value : null;
-    const references =
-      referencesResult.status === 'fulfilled'
-        ? referencesResult.value
-        : null;
+    if (profile) {
+      successfulEndpoints.push('profile');
+    } else {
+      failedEndpoints.push('profile');
+    }
 
-    // Track success/failure
-    if (profile) successfulEndpoints.push('profile');
-    else failedEndpoints.push('profile');
-    if (documents) successfulEndpoints.push('documents');
-    else failedEndpoints.push('documents');
+    // Step 2: Fetch document using documentId from profile
+    let documents: DocumentDto | null = null;
+    if (profile?.documentId) {
+      documents = await this.fetchEndpoint<DocumentDto>(
+        'documents',
+        profile.documentId,
+        'Documents',
+      );
+      if (documents) {
+        successfulEndpoints.push('documents');
+      } else {
+        failedEndpoints.push('documents');
+      }
+    } else {
+      this.logger.warn(`No documentId found for ${applicationId}`);
+      failedEndpoints.push('documents');
+    }
+
+    // Step 3: Fetch remaining endpoints in parallel
+    const [history, verification, credit, references] =
+      await Promise.all([
+        this.fetchEndpoint<HistoryDto>(
+          'history',
+          applicationId,
+          'History',
+        ),
+        this.fetchEndpoint<VerificationDto>(
+          'verification',
+          applicationId,
+          'Verification',
+        ),
+        this.fetchEndpoint<CreditDto>(
+          'credit',
+          applicationId,
+          'Credit',
+        ),
+        this.fetchEndpoint<ReferenceDto>(
+          'references',
+          applicationId,
+          'References',
+        ),
+      ]);
+
+    // Track success/failure for remaining endpoints
     if (history) successfulEndpoints.push('history');
     else failedEndpoints.push('history');
     if (verification) successfulEndpoints.push('verification');
@@ -122,180 +164,6 @@ export class MockApiService {
         totalProcessingTimeMs,
       },
     };
-  }
-
-  /**
-   * Get profile/basic info
-   */
-  private async getProfile(
-    applicationId: string,
-  ): Promise<ApplicationDto | null> {
-    return retryWithBackoff(
-      async () => {
-        const url = `${this.apiBaseUrl}/applications/${applicationId}`;
-        this.logger.debug(`[Profile] Fetching from ${url}`);
-
-        const response = await firstValueFrom(
-          this.httpService.get<ApplicationDto>(url).pipe(
-            map((res) => res.data),
-            catchError((error: AxiosError) => {
-              throw new Error(
-                `Profile fetch failed: ${error.message || 'Unknown error'}`,
-              );
-            }),
-          ),
-        );
-
-        return response;
-      },
-      { maxAttempts: 3, delayMs: 500 },
-      this.logger,
-    );
-  }
-
-  /**
-   * Get documents data
-   */
-  private async getDocuments(
-    applicationId: string,
-  ): Promise<DocumentDto | null> {
-    return retryWithBackoff(
-      async () => {
-        const url = `${this.apiBaseUrl}/documents/${applicationId}`;
-        this.logger.debug(`[Documents] Fetching from ${url}`);
-
-        const response = await firstValueFrom(
-          this.httpService.get<DocumentDto>(url).pipe(
-            map((res) => res.data),
-            catchError((error: AxiosError) => {
-              throw new Error(
-                `Documents fetch failed: ${error.message || 'Unknown error'}`,
-              );
-            }),
-          ),
-        );
-
-        return response;
-      },
-      { maxAttempts: 3, delayMs: 500 },
-      this.logger,
-    );
-  }
-
-  /**
-   * Get history data
-   */
-  private async getHistory(
-    applicationId: string,
-  ): Promise<HistoryDto | null> {
-    return retryWithBackoff(
-      async () => {
-        const url = `${this.apiBaseUrl}/history/${applicationId}`;
-        this.logger.debug(`[History] Fetching from ${url}`);
-
-        const response = await firstValueFrom(
-          this.httpService.get<HistoryDto>(url).pipe(
-            map((res) => res.data),
-            catchError((error: AxiosError) => {
-              throw new Error(
-                `History fetch failed: ${error.message || 'Unknown error'}`,
-              );
-            }),
-          ),
-        );
-
-        return response;
-      },
-      { maxAttempts: 3, delayMs: 500 },
-      this.logger,
-    );
-  }
-
-  /**
-   * Get verification data
-   */
-  private async getVerification(
-    applicationId: string,
-  ): Promise<VerificationDto | null> {
-    return retryWithBackoff(
-      async () => {
-        const url = `${this.apiBaseUrl}/verification/${applicationId}`;
-        this.logger.debug(`[Verification] Fetching from ${url}`);
-
-        const response = await firstValueFrom(
-          this.httpService.get<VerificationDto>(url).pipe(
-            map((res) => res.data),
-            catchError((error: AxiosError) => {
-              throw new Error(
-                `Verification fetch failed: ${error.message || 'Unknown error'}`,
-              );
-            }),
-          ),
-        );
-
-        return response;
-      },
-      { maxAttempts: 3, delayMs: 500 },
-      this.logger,
-    );
-  }
-
-  /**
-   * Get credit data
-   */
-  private async getCredit(
-    applicationId: string,
-  ): Promise<CreditDto | null> {
-    return retryWithBackoff(
-      async () => {
-        const url = `${this.apiBaseUrl}/credit/${applicationId}`;
-        this.logger.debug(`[Credit] Fetching from ${url}`);
-
-        const response = await firstValueFrom(
-          this.httpService.get<CreditDto>(url).pipe(
-            map((res) => res.data),
-            catchError((error: AxiosError) => {
-              throw new Error(
-                `Credit fetch failed: ${error.message || 'Unknown error'}`,
-              );
-            }),
-          ),
-        );
-
-        return response;
-      },
-      { maxAttempts: 3, delayMs: 500 },
-      this.logger,
-    );
-  }
-
-  /**
-   * Get references data
-   */
-  private async getReferences(
-    applicationId: string,
-  ): Promise<ReferenceDto | null> {
-    return retryWithBackoff(
-      async () => {
-        const url = `${this.apiBaseUrl}/references/${applicationId}`;
-        this.logger.debug(`[References] Fetching from ${url}`);
-
-        const response = await firstValueFrom(
-          this.httpService.get<ReferenceDto>(url).pipe(
-            map((res) => res.data),
-            catchError((error: AxiosError) => {
-              throw new Error(
-                `References fetch failed: ${error.message || 'Unknown error'}`,
-              );
-            }),
-          ),
-        );
-
-        return response;
-      },
-      { maxAttempts: 3, delayMs: 500 },
-      this.logger,
-    );
   }
 
   /**

@@ -1,8 +1,18 @@
-import { IsEmail, IsNumber, IsObject, IsString } from 'class-validator';
+import {
+  IsEmail,
+  IsNumber,
+  IsObject,
+  IsOptional,
+  IsString,
+} from 'class-validator';
 
 export class ApplicationDto {
   @IsString()
   applicationId: string;
+
+  @IsString()
+  @IsOptional()
+  documentId?: string;
 
   @IsString()
   status: string;

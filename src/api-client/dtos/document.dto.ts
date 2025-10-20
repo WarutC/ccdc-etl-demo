@@ -16,9 +16,6 @@ class DocumentStatusDto {
 }
 
 export class DocumentDto {
-  @IsString()
-  applicationId: string;
-
   @ValidateNested()
   @Type(() => DocumentStatusDto)
   resume: DocumentStatusDto;
