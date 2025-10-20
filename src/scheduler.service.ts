@@ -3,8 +3,8 @@ import { Cron, CronExpression } from '@nestjs/schedule';
 import * as fs from 'fs/promises';
 import { join } from 'path';
 
-import { EtlService } from './etl.service';
-import { INPUT_DIR } from '../shared/constants/paths';
+import { EtlService } from './etl/etl.service';
+import { INPUT_DIR } from './shared/constants/paths';
 
 @Injectable()
 export class SchedulerService implements OnModuleInit {
