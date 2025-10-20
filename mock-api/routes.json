@@ -1,3 +1,8 @@
 {
-  "/applications/:id": "/applications/:id"
+  "/applications/:id": "/applications/:id",
+  "/documents/:id": "/documents/:id",
+  "/history/:id": "/history/:id",
+  "/verification/:id": "/verification/:id",
+  "/credit/:id": "/credit/:id",
+  "/references/:id": "/references/:id"
 }
